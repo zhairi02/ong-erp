@@ -19,6 +19,6 @@ test:
 	cd backend && mvn -B test
 	cd frontend && npm install && npm run lint && npm run test && npm run build
 
-# Supprime toutes les données PostgreSQL locales : attention !
+# Supprime les données PostgreSQL locales : attention
 clean:
 	docker compose down -v

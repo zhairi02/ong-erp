@@ -105,28 +105,4 @@ cd backend && mvn test
 cd frontend && npm install && npm run lint && npm run test && npm run build
 ```
 
-La CI GitHub est définie dans `.github/workflows/ci.yml`. Les builds devront s'exécuter sur GitHub après publication du dépôt. **Aucun taux de couverture n'est annoncé à ce stade.**
-
-## Process Git en équipe
-
-1. Créer un dépôt GitHub **privé** `ong-erp` **vide** (sans README ni .gitignore GitHub).
-2. Importer les fichiers de ce dossier, faire le premier commit sur `main` et pousser.
-3. Inviter les deux autres membres en tant que collaborateurs.
-4. Protéger `main` : PR obligatoires, au moins une approbation et CI verte, après le premier push.
-5. Travailler sur des branches `feat/projets-*`, `feat/finances-*`, `feat/benevoles-*`, `chore/*`.
-
-Commandes exactes : voir [doc/git-workflow.md](doc/git-workflow.md).
-
-## Documentation
-
-- [Dossier de lancement (PDF d'origine)](doc/dossier-lancement.pdf)
-- [Synthèse du dossier](doc/dossier-lancement.md)
-- [Architecture et périmètre](doc/architecture.md)
-- [Modèle de données / schéma SQL](doc/modele-donnees.md)
-- [Conventions API](doc/api.md)
-- [Backlog initial](doc/backlog.md)
-- [Convention Git et publication](doc/git-workflow.md)
-
-## Licence
-
-**À choisir ensemble par l'équipe.** Aucune licence open source n'est accordée implicitement par la présence du code sur GitHub. Un fichier `LICENSE` sera ajouté lorsque le choix sera validé, conformément au dossier de lancement.
+La CI GitHub est définie dans `.github/workflows/ci.yml`. Les builds devront s'exécuter sur GitHub après publication du dépôt. 

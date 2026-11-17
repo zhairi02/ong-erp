@@ -10,4 +10,3 @@ Le dépôt suit progressivement les versions `v0.x.y` puis `v1.0.0` pour la preu
 - Interface de démarrage présentant les trois modules à construire.
 - Documentation, modèle relationnel initial et CI GitHub.
 
-> Aucun module métier ni système d'authentification n'est livré dans cette version.
