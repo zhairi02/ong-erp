@@ -2,7 +2,7 @@
 
 **ERP web spécialisé pour les petites et moyennes ONG** — projet universitaire M1 MIAGE, Université Paris Nanterre.
 
-> **État : socle technique v0.1.0.** Le tableau d'accueil et l'API de statut sont fonctionnels une fois les dépendances installées. Les trois modules métier, la connexion et les documents sont **à développer** : aucun parcours métier n'est présenté comme terminé.
+> **État : rendu 2, version de travail 0.1.0.** Le module bénévoles est disponible côté backend (profils, compétences, disponibilités, affectations). Les modules projets et finances, la connexion définitive et les documents restent à développer. Aucun écran frontend du module bénévoles pour le moment.
 
 ## Équipe et répartition
 
@@ -23,6 +23,8 @@
 - **Contrat HTTP** : API JSON sous `/api/v1/`.
 
 ## Lancement rapide (Docker — recommandé)
+
+Pour tester le module bénévoles sans interface graphique, voir [doc/benevoles.md](doc/benevoles.md). Le profil `demo` est réservé aux essais en local.
 
 Prérequis : Docker + plugin Docker Compose, Git.
 
@@ -93,10 +95,13 @@ ong-erp/
 | `/api/v1/projets` | POST | À développer (Fatoumata) |
 | `/api/v1/projets/{id}` | GET | À développer (Fatoumata) |
 | `/api/v1/dons` | POST | À développer (Alexis) |
-| `/api/v1/missions/{id}/affectations` | POST | À développer (Mohammed) |
+| `/api/v1/missions/{id}/affectations` | GET / POST | Disponible en mode `demo` (Mohammed) |
+| `/api/v1/benevoles` | GET / POST | Disponible en mode `demo` (équipe) |
+| `/api/v1/benevoles/{id}` | GET / PUT / DELETE | Disponible en mode `demo` (équipe) |
+| `/api/v1/benevoles/{id}/disponibilites` | GET / POST | Disponible en mode `demo` (équipe) |
 | `/api/v1/projets/{id}/documents` | POST | À développer (commun) |
 
-Toutes les autres routes de l'API sont **refusées par défaut** tant que la connexion et les contrôles d'accès par organisation ne sont pas implémentés. Ne pas ajouter une route métier en `permitAll` pour contourner le socle de sécurité. Ne pas utiliser de données personnelles réelles.
+Hors du profil `demo`, les routes métier sont **refusées par défaut** tant que la connexion commune n'est pas implémentée. En `demo`, les routes bénévoles demandent une authentification HTTP Basic locale. Ne pas utiliser de données personnelles réelles.
 
 ## Tests / qualité
 
