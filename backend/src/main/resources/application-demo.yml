@@ -1,0 +1,5 @@
+ong:
+  demo:
+    user: ${DEMO_USER:coordinateur}
+    password: ${DEMO_PASSWORD:}
+    organisation: ong-demo
