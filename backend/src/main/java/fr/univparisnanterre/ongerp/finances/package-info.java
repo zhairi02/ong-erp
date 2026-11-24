@@ -1,5 +1,5 @@
 /**
- * Module finances - dons, dons affectes, depenses et soldes.
- * Responsable : Alexis. Implementation prevue apres le socle initial.
+ * Module finances - donateurs, dons, depenses et bilan financier des projets.
+ * Responsable : Alexis.
  */
 package fr.univparisnanterre.ongerp.finances;

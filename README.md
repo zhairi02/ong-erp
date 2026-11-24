@@ -2,7 +2,7 @@
 
 **ERP web spécialisé pour les petites et moyennes ONG** — projet universitaire M1 MIAGE, Université Paris Nanterre.
 
-> **État : rendu 2, version de travail 0.1.0.** Le module bénévoles est disponible côté backend (profils, compétences, disponibilités, affectations). Les modules projets et finances, la connexion définitive et les documents restent à développer. Aucun écran frontend du module bénévoles pour le moment.
+> **État : rendu 2, version de travail 0.1.0.** Les modules bénévoles (profils, compétences, disponibilités, affectations) et finances (donateurs, dons, dépenses, bilan par projet) sont disponibles côté backend. Le module projets, la connexion définitive et les documents restent à développer. Aucun écran frontend pour ces modules pour le moment.
 
 ## Équipe et répartition
 
@@ -24,7 +24,7 @@
 
 ## Lancement rapide (Docker — recommandé)
 
-Pour tester le module bénévoles sans interface graphique, voir [doc/benevoles.md](doc/benevoles.md). Le profil `demo` est réservé aux essais en local.
+Pour tester les modules sans interface graphique, voir [doc/benevoles.md](doc/benevoles.md) et [doc/finances.md](doc/finances.md). Le profil `demo` est réservé aux essais en local.
 
 Prérequis : Docker + plugin Docker Compose, Git.
 
@@ -94,7 +94,8 @@ ong-erp/
 | `/api/v1/status` | GET | Fonctionnelle, publique (statut uniquement) |
 | `/api/v1/projets` | POST | À développer (Fatoumata) |
 | `/api/v1/projets/{id}` | GET | À développer (Fatoumata) |
-| `/api/v1/dons` | POST | À développer (Alexis) |
+| `/api/v1/donateurs`, `/api/v1/dons`, `/api/v1/depenses` | GET / POST | Disponible en mode `demo` (Alexis) |
+| `/api/v1/projets/{id}/finances` | GET | Disponible en mode `demo` (Alexis) |
 | `/api/v1/missions/{id}/affectations` | GET / POST | Disponible en mode `demo` (Mohammed) |
 | `/api/v1/benevoles` | GET / POST | Disponible en mode `demo` (équipe) |
 | `/api/v1/benevoles/{id}` | GET / PUT / DELETE | Disponible en mode `demo` (équipe) |

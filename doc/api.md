@@ -15,7 +15,12 @@
 
 Voir [benevoles.md](benevoles.md) pour les routes et les exemples de requêtes.
 
-Les routes demandent une authentification HTTP Basic. Les autres modules ne sont pas encore disponibles.
+Les routes demandent une authentification HTTP Basic.
+
+## Module finances (mode local `demo`)
+
+Voir [finances.md](finances.md) : donateurs, dons, dépenses et bilan `GET /api/v1/projets/{id}/finances`.
+Mêmes conditions d'accès que le module bénévoles.
 
 ## Routes prévues pour les autres modules
 
@@ -23,5 +28,4 @@ Les routes demandent une authentification HTTP Basic. Les autres modules ne sont
 | --- | --- | --- |
 | POST | `/api/v1/projets` | Fatoumata |
 | GET | `/api/v1/projets/{id}` | Fatoumata |
-| POST | `/api/v1/dons` | Alexis |
 | POST | `/api/v1/projets/{id}/documents` | Commun |
