@@ -30,6 +30,10 @@ public class DemoSecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/status").permitAll()
                         .requestMatchers("/api/v1/benevoles", "/api/v1/benevoles/**").authenticated()
                         .requestMatchers("/api/v1/missions/*/affectations", "/api/v1/missions/*/affectations/**").authenticated()
+                        .requestMatchers("/api/v1/donateurs", "/api/v1/donateurs/**").authenticated()
+                        .requestMatchers("/api/v1/dons", "/api/v1/depenses/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/projets/*/dons",
+                                "/api/v1/projets/*/depenses", "/api/v1/projets/*/finances").authenticated()
                         .anyRequest().denyAll())
                 .build();
     }
