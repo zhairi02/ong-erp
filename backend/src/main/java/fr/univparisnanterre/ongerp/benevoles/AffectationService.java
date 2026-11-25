@@ -39,10 +39,13 @@ public class AffectationService {
 
     @Transactional
     public AffectationDto affecter(long missionId, AffectationForm form) {
-        Mission mission = trouverMission(missionId);
         // On verrouille la mission pendant la verification des places.
-        jdbc.queryForObject("SELECT id FROM mission WHERE organisation_id = ? AND id = ? FOR UPDATE",
+        var ids = jdbc.queryForList("SELECT id FROM mission WHERE organisation_id = ? AND id = ? FOR UPDATE",
                 Long.class, organisation.id(), missionId);
+        if (ids.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Mission introuvable");
+        }
+        Mission mission = trouverMission(missionId);
         if (mission.statut().equals("ANNULEE") || mission.statut().equals("TERMINEE")) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Mission deja terminee ou annulee");
         }
