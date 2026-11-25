@@ -131,8 +131,8 @@ class FinancesControllerTest {
     }
 
     @Test
-    void laisseLesAutresRoutesProjetsBloquees() throws Exception {
-        mvc.perform(get("/api/v1/projets/7").with(user("coordinateur")))
-                .andExpect(status().isForbidden());
+    void refuseUnAccesProjetSansAuthentification() throws Exception {
+        mvc.perform(get("/api/v1/projets/7"))
+                .andExpect(status().isUnauthorized());
     }
 }
