@@ -11,6 +11,6 @@ class StatusControllerTest {
         StatusController.StatusResponse resultat = new StatusController().status();
         assertEquals("ONG-ERP", resultat.application());
         assertEquals("UP", resultat.status());
-        assertEquals("0.1.0", resultat.version());
+        assertEquals("0.2.0", resultat.version());
     }
 }

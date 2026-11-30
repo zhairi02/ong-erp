@@ -94,3 +94,7 @@ req "$API/missions/$M/affectations"
 # Doit renvoyer 409 : un bénévole est confirmé sur ce besoin.
 req -X DELETE "$API/missions/$M/besoins/$B"
 ```
+
+## Vérifier le reporting (rendu 3)
+
+Après le scénario, consulter le tableau de bord et le rapport du projet via les routes décrites dans [reporting.md](reporting.md). Les montants et les places restantes doivent correspondre aux opérations précédentes.

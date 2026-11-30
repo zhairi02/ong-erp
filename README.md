@@ -2,7 +2,7 @@
 
 **ERP web spécialisé pour les petites et moyennes ONG** — projet universitaire M1 MIAGE, Université Paris Nanterre.
 
-> **État : rendu 2, version de travail 0.1.0.** Les modules bénévoles (profils, compétences, disponibilités, affectations) et finances (donateurs, dons, dépenses, bilan par projet) sont disponibles côté backend. Le module projets, la connexion définitive et les documents restent à développer. Aucun écran frontend pour ces modules pour le moment.
+> **Rendu 3 — version 0.2.0.** Les API des bénévoles, des finances, des projets et du reporting sont implémentées. L’interface reste une maquette ; la connexion définitive et les documents ne sont pas encore développés. Voir le [dossier actualisé](doc/dossier-rendu3.pdf).
 
 ## Équipe et répartition
 
@@ -12,7 +12,7 @@
 | Alexis Lacombe | [@AlexisLacombe](https://github.com/AlexisLacombe) | Dons, financements, dépenses, budgets |
 | Mohammed Zhairi | [@zhairi02](https://github.com/zhairi02) | Bénévoles, disponibilités, affectations |
 
-**Socle commun** : authentification/roles, navigation, tableau de bord, documents, exports CSV, intégration et tests.
+**Rendu 3** : Alexis (finances), Fatoumata (projets et missions), Mohammed (tableau de bord, rapports et export CSV). Le module bénévoles a été intégré depuis le travail du rendu précédent.
 
 ## Stack
 
@@ -24,14 +24,14 @@
 
 ## Lancement rapide (Docker — recommandé)
 
-Pour tester les modules sans interface graphique, voir [doc/benevoles.md](doc/benevoles.md) et [doc/finances.md](doc/finances.md). Le profil `demo` est réservé aux essais en local.
+Pour tester les modules sans interface graphique, voir [doc/api.md](doc/api.md). Le profil `demo` est réservé aux essais en local.
 
 Prérequis : Docker + plugin Docker Compose, Git.
 
 ```bash
 cp .env.example .env
-# Facultatif : modifier POSTGRES_PASSWORD dans .env avant le premier lancement
-docker compose up --build -d
+# Modifier POSTGRES_PASSWORD et DEMO_PASSWORD avant le premier lancement.
+docker compose up --build -d --wait --wait-timeout 180
 ```
 
 - Application : **http://localhost:5173**
@@ -92,23 +92,42 @@ ong-erp/
 | Route | Méthode | État |
 | --- | --- | --- |
 | `/api/v1/status` | GET | Fonctionnelle, publique (statut uniquement) |
-| `/api/v1/projets` | POST | À développer (Fatoumata) |
-| `/api/v1/projets/{id}` | GET | À développer (Fatoumata) |
+| `/api/v1/projets` | POST | Disponible en mode `demo` (Fatoumata) |
+| `/api/v1/projets/{id}` | GET | Disponible en mode `demo` (Fatoumata) |
 | `/api/v1/donateurs`, `/api/v1/dons`, `/api/v1/depenses` | GET / POST | Disponible en mode `demo` (Alexis) |
 | `/api/v1/projets/{id}/finances` | GET | Disponible en mode `demo` (Alexis) |
 | `/api/v1/missions/{id}/affectations` | GET / POST | Disponible en mode `demo` (Mohammed) |
 | `/api/v1/benevoles` | GET / POST | Disponible en mode `demo` (équipe) |
 | `/api/v1/benevoles/{id}` | GET / PUT / DELETE | Disponible en mode `demo` (équipe) |
 | `/api/v1/benevoles/{id}/disponibilites` | GET / POST | Disponible en mode `demo` (équipe) |
+| `/api/v1/projets/{id}/missions`, `/api/v1/missions/{id}/besoins` | GET / POST | Disponible en mode `demo` (Fatoumata) |
+| `/api/v1/dashboard`, `/api/v1/rapports/projets` | GET | Disponible en mode `demo` (Mohammed) |
+| `/api/v1/rapports/projets/{id}`, `/api/v1/rapports/projets/export` | GET | Disponible en mode `demo` (Mohammed) |
 | `/api/v1/projets/{id}/documents` | POST | À développer (commun) |
 
-Hors du profil `demo`, les routes métier sont **refusées par défaut** tant que la connexion commune n'est pas implémentée. En `demo`, les routes bénévoles demandent une authentification HTTP Basic locale. Ne pas utiliser de données personnelles réelles.
+Hors du profil `demo`, les routes métier sont **refusées par défaut** tant que la connexion commune n'est pas implémentée. En `demo`, les routes métier demandent une authentification HTTP Basic locale. Ne pas utiliser de données personnelles réelles.
 
 ## Tests / qualité
 
+Depuis la racine du dépôt :
+
 ```bash
-cd backend && mvn test
-cd frontend && npm install && npm run lint && npm run test && npm run build
+(cd backend && mvn -B clean verify)
+(cd frontend && npm install && npm run lint && npm run test && npm run build)
 ```
 
-La CI GitHub est définie dans `.github/workflows/ci.yml`. Les builds devront s'exécuter sur GitHub après publication du dépôt. 
+Les tests d'intégration PostgreSQL sont ignorés sans `ONG_TEST_DB_URL`. Pour les exécuter sur une base neuve indépendante des données locales :
+
+```bash
+docker run -d --name ong-erp-test-db -p 127.0.0.1:55432:5432 \
+  -e POSTGRES_DB=ong_erp_test -e POSTGRES_USER=ong_erp \
+  -e POSTGRES_PASSWORD=ong-test-local postgres:17-alpine
+until docker exec ong-erp-test-db pg_isready -U ong_erp -d ong_erp_test; do sleep 2; done
+(cd backend && ONG_TEST_DB_URL=jdbc:postgresql://localhost:55432/ong_erp_test \
+  ONG_TEST_DB_USER=ong_erp ONG_TEST_DB_PASSWORD=ong-test-local mvn -B clean verify)
+docker rm -f ong-erp-test-db
+```
+
+Le nom de conteneur et le port doivent être libres. Ne jamais utiliser une base de production pour ces tests. Flyway initialise les tables et les tests transactionnels annulent leurs données de test.
+
+GitHub Actions lance les tests Java avec PostgreSQL, le lint/tests/build du frontend et une vérification du démarrage Docker Compose. Les résultats se consultent dans l'onglet Actions. Le dossier [doc/reporting.md](doc/reporting.md) contient les commandes de démonstration des nouvelles routes.

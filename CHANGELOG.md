@@ -1,20 +1,19 @@
-# Journal des changements
+# Historique des versions
 
-Le dépôt suit progressivement les versions `v0.x.y` puis `v1.0.0` pour la preuve de concept.
+## [0.2.0] - Rendu 3
 
-## En cours - Rendu 2
+- Alexis : gestion des donateurs, dons, dépenses et bilans financiers.
+- Fatoumata : gestion des projets, missions et besoins en compétences.
+- Mohammed : tableau de bord, rapports par projet et export CSV.
+- Intégration du module bénévoles du rendu précédent sur main.
+- Docker Compose : vérification de la santé des services, démarrage ordonné et test de lancement en CI.
+- CI : base PostgreSQL de test pour les tests d'intégration.
+- Mise à jour du dossier de projet et de la documentation API.
 
-- API backend pour les bénévoles et leurs compétences.
-- Gestion des créneaux de disponibilité.
-- Affectation aux missions avec vérification des horaires, des compétences et des effectifs.
-- Authentification locale pour la démonstration et tests du module.
-- API backend des finances : donateurs, dons, dépenses et bilan financier par projet.
-
-## [0.1.0] - 2026-11-17
+## [0.1.0] - Rendu 2
 
 - Initialisation du monorepo React / Spring Boot.
 - Environnement Docker Compose avec PostgreSQL et Flyway.
 - API publique de statut, refus par défaut des autres routes.
-- Interface de démarrage présentant les trois modules à construire.
+- Interface de démarrage présentant les modules.
 - Documentation, modèle relationnel initial et CI GitHub.
-
