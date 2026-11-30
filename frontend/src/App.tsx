@@ -86,7 +86,7 @@ function App() {
           <div className="university-tag">Projet universitaire</div>
           <strong>M1 MIAGE</strong>
           <span>Université Paris Nanterre</span>
-          <span>Version initiale · Novembre 2026</span>
+          <span>Version 0.2.0 · Novembre 2026</span>
         </div>
       </aside>
 
@@ -96,18 +96,18 @@ function App() {
           <div className="topbar-right"><span className="environment">ENVIRONNEMENT LOCAL</span><span className="avatar">É</span></div>
         </header>
         <div className="content">
-          <div className="eyebrow">PREUVE DE CONCEPT · SOCLE INITIAL</div>
+          <div className="eyebrow">PREUVE DE CONCEPT · RENDU 3</div>
           <h1>{moduleActuel?.titre ?? 'Un seul espace pour agir ensemble.'}</h1>
           <p className="lead">{moduleActuel?.description ?? 'Centraliser les projets, les financements et les bénévoles des organisations humanitaires dans un outil commun.'}</p>
 
           <div className="notice" role="status">
             <span className="notice-mark">i</span>
-            <div><strong>Version de démarrage</strong><p>Le dépôt et les fondations techniques sont prêts. Les opérations métier, l’authentification et les documents seront développés au fil des itérations.</p></div>
+            <div><strong>Version backend 0.2.0</strong><p>Les API projets, finances, bénévoles et reporting sont disponibles en mode local demo. Cette interface reste une maquette ; les formulaires et les documents sont à développer.</p></div>
           </div>
 
           {moduleActuel ? (
             <section className="module-detail" aria-label="Détails du module">
-              <div className="detail-header"><span className="module-number">MODULE {moduleActuel.numero}</span><span className="pill">À développer</span></div>
+              <div className="detail-header"><span className="module-number">MODULE {moduleActuel.numero}</span><span className="pill">{moduleActuel.id === 'documents' ? 'À développer' : 'API disponible'}</span></div>
               <h2>{moduleActuel.etiquette}</h2>
               <p>{moduleActuel.description}</p>
               <div className="detail-grid">
@@ -125,7 +125,7 @@ function App() {
                     <div className="module-card-top"><span className="module-number">{module.numero}</span><span className="arrow">↗</span></div>
                     <h3>{module.titre}</h3>
                     <p>{module.description}</p>
-                    <div className="module-card-bottom"><span>{module.responsable}</span><span className="tiny-pill">À développer</span></div>
+                    <div className="module-card-bottom"><span>{module.responsable}</span><span className="tiny-pill">{module.id === 'documents' ? 'À développer' : 'API disponible'}</span></div>
                   </button>
                 ))}
               </div>
@@ -134,7 +134,7 @@ function App() {
                   <strong>{apiConnectee === null ? 'Vérification…' : apiConnectee ? 'API connectée' : 'API indisponible'}</strong>
                   <p>{apiConnectee ? `Spring Boot v${version} répond correctement.` : 'Lancer le backend et vérifier /api/v1/status.'}</p>
                 </section>
-                <section className="status-card"><span className="info-label">PROCHAINE ÉTAPE</span><strong>Itération 1</strong><p>Authentification, droits, projets et missions.</p></section>
+                <section className="status-card"><span className="info-label">PROCHAINE ÉTAPE</span><strong>Interface métier</strong><p>Connexion définitive, formulaires et documents.</p></section>
               </div>
             </>
           )}

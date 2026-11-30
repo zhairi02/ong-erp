@@ -1,31 +1,18 @@
-# API REST — conventions initiales
+# API REST
 
-**Préfixe :** `/api/v1/` · **Format :** JSON · **HTTPS :** 
+Préfixe : `/api/v1/`. Format JSON, sauf export CSV. Les routes métier sont protégées par HTTP Basic en profil local `demo` ; hors de ce profil elles sont fermées. Ne pas utiliser ce mode en production.
 
-## Disponible dans le socle
-
-`GET /api/v1/status` → `200 OK`
+`GET /api/v1/status` est public et retourne :
 
 ```json
-{"application":"ONG-ERP","status":"UP","version":"0.1.0"}
+{"application":"ONG-ERP","status":"UP","version":"0.2.0"}
 ```
 
+## Modules
 
-## Module bénévoles (mode local `demo`)
+- [Projets et missions](projets.md) : projets, missions, besoins en compétences.
+- [Finances](finances.md) : donateurs, dons, dépenses et bilan par projet.
+- [Bénévoles](benevoles.md) : profils, compétences, disponibilités et affectations.
+- [Reporting](reporting.md) : tableau de bord, rapports et export CSV.
 
-Voir [benevoles.md](benevoles.md) pour les routes et les exemples de requêtes.
-
-Les routes demandent une authentification HTTP Basic.
-
-## Module finances (mode local `demo`)
-
-Voir [finances.md](finances.md) : donateurs, dons, dépenses et bilan `GET /api/v1/projets/{id}/finances`.
-Mêmes conditions d'accès que le module bénévoles.
-
-## Routes prévues pour les autres modules
-
-| Méthode | Route | Responsable |
-| --- | --- | --- |
-| POST | `/api/v1/projets` | Fatoumata |
-| GET | `/api/v1/projets/{id}` | Fatoumata |
-| POST | `/api/v1/projets/{id}/documents` | Commun |
+Le dépôt de documents et la gestion définitive des comptes restent à développer.

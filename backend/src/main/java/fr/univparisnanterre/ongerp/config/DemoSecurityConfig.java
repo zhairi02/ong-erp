@@ -31,12 +31,14 @@ public class DemoSecurityConfig {
                         .requestMatchers("/api/v1/benevoles", "/api/v1/benevoles/**").authenticated()
                         .requestMatchers("/api/v1/missions/*/affectations", "/api/v1/missions/*/affectations/**").authenticated()
                         .requestMatchers("/api/v1/donateurs", "/api/v1/donateurs/**").authenticated()
-                        .requestMatchers("/api/v1/dons", "/api/v1/depenses/**").authenticated()
+                        .requestMatchers("/api/v1/dons", "/api/v1/depenses", "/api/v1/depenses/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/projets/*/dons",
                                 "/api/v1/projets/*/depenses", "/api/v1/projets/*/finances").authenticated()
                         .requestMatchers("/api/v1/projets", "/api/v1/projets/*",
                                 "/api/v1/projets/*/missions", "/api/v1/missions/*",
                                 "/api/v1/missions/*/besoins", "/api/v1/missions/*/besoins/*").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/dashboard", "/api/v1/rapports/projets",
+                                "/api/v1/rapports/projets/*").authenticated()
                         .anyRequest().denyAll())
                 .build();
     }

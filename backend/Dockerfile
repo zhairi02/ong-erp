@@ -8,7 +8,7 @@ RUN mvn -B -q -DskipTests package
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 RUN addgroup -S app && adduser -S app -G app
-COPY --from=builder /app/target/ong-erp-backend-0.1.0.jar /app/app.jar
+COPY --from=builder /app/target/ong-erp-backend-*.jar /app/app.jar
 USER app
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -13,6 +13,22 @@ jobs:
   backend:
     name: Backend - Java 21 / JUnit
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: ong_erp_test
+          POSTGRES_USER: ong_erp
+          POSTGRES_PASSWORD: ci-test-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ong_erp -d ong_erp_test"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      ONG_TEST_DB_URL: jdbc:postgresql://localhost:5432/ong_erp_test
+      ONG_TEST_DB_USER: ong_erp
+      ONG_TEST_DB_PASSWORD: ci-test-password
     defaults:
       run:
         working-directory: backend
@@ -46,3 +62,21 @@ jobs:
         run: npm run test
       - name: Build
         run: npm run build
+
+  conteneurs:
+    name: Docker Compose - démarrage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire et démarrer les services
+        run: docker compose --env-file .env.example up --build -d --wait --wait-timeout 180
+      - name: Vérifier les API via Nginx
+        run: |
+          curl --fail --silent --show-error http://localhost:5173/api/v1/status
+          curl --fail --silent --show-error -u coordinateur:changer-ce-mot-de-passe-local http://localhost:5173/api/v1/dashboard
+      - name: Afficher les logs en cas d'échec
+        if: failure()
+        run: docker compose --env-file .env.example logs
+      - name: Arrêter les services
+        if: always()
+        run: docker compose --env-file .env.example down -v
