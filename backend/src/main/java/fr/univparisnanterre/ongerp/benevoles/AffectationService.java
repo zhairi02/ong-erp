@@ -39,6 +39,8 @@ public class AffectationService {
 
     @Transactional
     public AffectationDto affecter(long missionId, AffectationForm form) {
+        // On verrouille aussi le benevole pour eviter deux affectations simultanees.
+        benevoles.verrouiller(organisation.id(), form.benevoleId());
         // On verrouille la mission pendant la verification des places.
         var ids = jdbc.queryForList("SELECT id FROM mission WHERE organisation_id = ? AND id = ? FOR UPDATE",
                 Long.class, organisation.id(), missionId);
@@ -65,7 +67,7 @@ public class AffectationService {
                 SELECT COUNT(*) FROM affectation a
                 JOIN mission m ON m.id = a.mission_id AND m.organisation_id = a.organisation_id
                 WHERE a.organisation_id = ? AND a.benevole_id = ? AND a.statut = 'CONFIRMEE'
-                AND m.debut < ? AND m.fin > ? AND a.mission_id <> ?
+                AND m.statut <> 'ANNULEE' AND m.debut < ? AND m.fin > ? AND a.mission_id <> ?
                 """, Integer.class, orgId, benevole.id(), mission.fin(), mission.debut(), missionId);
         if (conflit != null && conflit > 0) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Deja affecte sur ce creneau");

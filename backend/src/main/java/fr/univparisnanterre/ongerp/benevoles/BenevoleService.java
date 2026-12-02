@@ -64,12 +64,14 @@ public class BenevoleService {
 
     @Transactional
     public BenevoleDto modifier(long id, BenevoleForm form) {
-        BenevoleDto ancien = trouver(id);
         long orgId = organisation.id();
+        verrouiller(orgId, id);
+        BenevoleDto ancien = trouver(id);
         String email = normaliserEmail(form.email());
         verifierEmail(orgId, email, id);
         boolean actif = form.actif() == null ? ancien.actif() : form.actif();
 
+        if (actif) verifierCompetencesAffectees(orgId, id, form.competences());
         jdbc.update("""
                 UPDATE benevole SET nom = ?, email = ?, actif = ?
                 WHERE organisation_id = ? AND id = ?
@@ -83,11 +85,32 @@ public class BenevoleService {
 
     @Transactional
     public void desactiver(long id) {
-        trouver(id);
         long orgId = organisation.id();
+        verrouiller(orgId, id);
+        trouver(id);
         jdbc.update("UPDATE benevole SET actif = FALSE WHERE organisation_id = ? AND id = ?",
                 orgId, id);
         annulerMissionsFutures(orgId, id);
+    }
+
+    void verrouiller(long orgId, long id) {
+        jdbc.queryForList("SELECT id FROM benevole WHERE organisation_id = ? AND id = ? FOR UPDATE",
+                Long.class, orgId, id);
+    }
+
+    private void verifierCompetencesAffectees(long orgId, long id, List<String> competences) {
+        var requises = jdbc.queryForList("""
+                SELECT DISTINCT a.competence_affectee FROM affectation a
+                JOIN mission m ON m.id = a.mission_id AND m.organisation_id = a.organisation_id
+                WHERE a.organisation_id = ? AND a.benevole_id = ? AND a.statut = 'CONFIRMEE'
+                AND m.statut IN ('PLANIFIEE', 'EN_COURS') AND m.fin > now()
+                AND a.competence_affectee IS NOT NULL
+                """, String.class, orgId, id);
+        var nouvelles = competences == null ? List.<String>of() : competences.stream()
+                .map(c -> c.trim().toLowerCase(Locale.ROOT)).toList();
+        if (!nouvelles.containsAll(requises)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Une competence est utilisee par une mission en cours ou a venir");
+        }
     }
 
     private void annulerMissionsFutures(long orgId, long id) {

@@ -1,5 +1,2 @@
-/**
- * Module auth - authentification et droits par organisation.
- * Responsable : Equipe. Implementation prevue apres le socle initial.
- */
+/** Authentification et gestion des comptes par organisation. */
 package fr.univparisnanterre.ongerp.auth;

@@ -24,13 +24,13 @@
 
 ## Lancement rapide (Docker — recommandé)
 
-Pour tester les modules sans interface graphique, voir [doc/api.md](doc/api.md). Le profil `demo` est réservé aux essais en local.
+Le profil `local` utilise les comptes PostgreSQL. Voir [doc/auth.md](doc/auth.md) pour les commandes de connexion et les permissions. Les exemples historiques de [doc/api.md](doc/api.md) utilisent le profil `demo`, conservé pour les anciens tests.
 
 Prérequis : Docker + plugin Docker Compose, Git.
 
 ```bash
 cp .env.example .env
-# Modifier POSTGRES_PASSWORD et DEMO_PASSWORD avant le premier lancement.
+# Modifier POSTGRES_PASSWORD et ADMIN_PASSWORD avant le premier lancement.
 docker compose up --build -d --wait --wait-timeout 180
 ```
 
@@ -59,6 +59,7 @@ Terminal backend :
 
 ```bash
 cd backend
+SPRING_PROFILES_ACTIVE=local ADMIN_EMAIL=admin@ong.test ADMIN_PASSWORD='votre_mot_de_passe_admin' \
 DB_URL=jdbc:postgresql://localhost:5432/ong_erp DB_USER=ong_erp DB_PASSWORD='votre_mot_de_passe' mvn spring-boot:run
 ```
 
@@ -92,20 +93,23 @@ ong-erp/
 | Route | Méthode | État |
 | --- | --- | --- |
 | `/api/v1/status` | GET | Fonctionnelle, publique (statut uniquement) |
-| `/api/v1/projets` | POST | Disponible en mode `demo` (Fatoumata) |
-| `/api/v1/projets/{id}` | GET | Disponible en mode `demo` (Fatoumata) |
-| `/api/v1/donateurs`, `/api/v1/dons`, `/api/v1/depenses` | GET / POST | Disponible en mode `demo` (Alexis) |
-| `/api/v1/projets/{id}/finances` | GET | Disponible en mode `demo` (Alexis) |
-| `/api/v1/missions/{id}/affectations` | GET / POST | Disponible en mode `demo` (Mohammed) |
-| `/api/v1/benevoles` | GET / POST | Disponible en mode `demo` (équipe) |
-| `/api/v1/benevoles/{id}` | GET / PUT / DELETE | Disponible en mode `demo` (équipe) |
-| `/api/v1/benevoles/{id}/disponibilites` | GET / POST | Disponible en mode `demo` (équipe) |
-| `/api/v1/projets/{id}/missions`, `/api/v1/missions/{id}/besoins` | GET / POST | Disponible en mode `demo` (Fatoumata) |
-| `/api/v1/dashboard`, `/api/v1/rapports/projets` | GET | Disponible en mode `demo` (Mohammed) |
-| `/api/v1/rapports/projets/{id}`, `/api/v1/rapports/projets/export` | GET | Disponible en mode `demo` (Mohammed) |
+| `/api/v1/auth/csrf`, `/api/v1/auth/me` | GET | Jeton CSRF et compte connecté |
+| `/api/v1/auth/login`, `/api/v1/auth/logout` | POST | Connexion et déconnexion |
+| `/api/v1/utilisateurs` | GET / POST / PUT (par id) | Administrateur |
+| `/api/v1/projets` | POST | Disponible selon le rôle (Fatoumata) |
+| `/api/v1/projets/{id}` | GET | Disponible selon le rôle (Fatoumata) |
+| `/api/v1/donateurs`, `/api/v1/dons`, `/api/v1/depenses` | GET / POST | Disponible selon le rôle (Alexis) |
+| `/api/v1/projets/{id}/finances` | GET | Disponible selon le rôle (Alexis) |
+| `/api/v1/missions/{id}/affectations` | GET / POST | Disponible selon le rôle (Mohammed) |
+| `/api/v1/benevoles` | GET / POST | Disponible selon le rôle (équipe) |
+| `/api/v1/benevoles/{id}` | GET / PUT / DELETE | Disponible selon le rôle (équipe) |
+| `/api/v1/benevoles/{id}/disponibilites` | GET / POST | Disponible selon le rôle (équipe) |
+| `/api/v1/projets/{id}/missions`, `/api/v1/missions/{id}/besoins` | GET / POST | Disponible selon le rôle (Fatoumata) |
+| `/api/v1/dashboard`, `/api/v1/rapports/projets` | GET | Disponible selon le rôle (Mohammed) |
+| `/api/v1/rapports/projets/{id}`, `/api/v1/rapports/projets/export` | GET | Disponible selon le rôle (Mohammed) |
 | `/api/v1/projets/{id}/documents` | POST | À développer (commun) |
 
-Hors du profil `demo`, les routes métier sont **refusées par défaut** tant que la connexion commune n'est pas implémentée. En `demo`, les routes métier demandent une authentification HTTP Basic locale. Ne pas utiliser de données personnelles réelles.
+Les routes métier demandent une session et un rôle autorisé. Les utilisateurs sont rattachés à une organisation. Le profil `local` crée le premier compte admin au démarrage ; voir [doc/auth.md](doc/auth.md). L'ancien profil `demo` reste réservé aux essais HTTP Basic. Ne pas utiliser de données personnelles réelles.
 
 ## Tests / qualité
 

@@ -2,6 +2,7 @@ package fr.univparisnanterre.ongerp.finances;
 
 import jakarta.validation.Valid;
 import java.net.URI;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,6 +20,9 @@ public class DepenseController {
     public DepenseController(DepenseService depenses) {
         this.depenses = depenses;
     }
+
+    @GetMapping
+    public List<DepenseDto> lister() { return depenses.lister(); }
 
     @GetMapping("/{id}")
     public DepenseDto trouver(@PathVariable long id) {

@@ -24,6 +24,10 @@ services:
       DB_USER: ${POSTGRES_USER:-ong_erp}
       DB_PASSWORD: ${POSTGRES_PASSWORD:?Copier .env.example en .env}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@ong.test}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ONG_SEED_DEMO: ${ONG_SEED_DEMO:-false}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-}
       DEMO_USER: ${DEMO_USER:-coordinateur}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-}
     ports:

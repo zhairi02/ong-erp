@@ -32,6 +32,7 @@ public class DisponibiliteService {
 
     @Transactional
     public DisponibiliteDto ajouter(long benevoleId, DisponibiliteForm form) {
+        benevoles.verrouiller(organisation.id(), benevoleId);
         benevoles.trouver(benevoleId);
         if (!form.fin().isAfter(form.debut())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fin doit suivre le debut");
@@ -54,8 +55,9 @@ public class DisponibiliteService {
 
     @Transactional
     public void supprimer(long benevoleId, long disponibiliteId) {
-        benevoles.trouver(benevoleId);
         long orgId = organisation.id();
+        benevoles.verrouiller(orgId, benevoleId);
+        benevoles.trouver(benevoleId);
         List<DisponibiliteDto> disponibilites = jdbc.query("""
                 SELECT id, benevole_id, debut, fin FROM disponibilite
                 WHERE organisation_id = ? AND benevole_id = ? AND id = ?

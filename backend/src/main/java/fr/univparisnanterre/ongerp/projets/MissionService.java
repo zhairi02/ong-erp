@@ -23,6 +23,10 @@ public class MissionService {
         this.projets = projets;
     }
 
+    public List<MissionDto> listerToutes() {
+        return jdbc.query("SELECT * FROM mission WHERE organisation_id = ? ORDER BY debut, id", this::versDto, organisation.id());
+    }
+
     public List<MissionDto> lister(long projetId) {
         long org = organisation.id();
         projets.trouver(org, projetId);
@@ -75,6 +79,9 @@ public class MissionService {
                 WHERE organisation_id = ? AND id = ?
                 """, form.titre().trim(), form.description(), form.debut(), form.fin(), form.lieu(),
                 statut.name(), org, id);
+        if (statut == StatutMission.ANNULEE) {
+            jdbc.update("UPDATE affectation SET statut = 'ANNULEE' WHERE organisation_id = ? AND mission_id = ? AND statut = 'CONFIRMEE'", org, id);
+        }
         return trouver(org, id, false);
     }
 
