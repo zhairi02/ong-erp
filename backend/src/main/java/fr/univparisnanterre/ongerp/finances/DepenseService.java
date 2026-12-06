@@ -25,6 +25,13 @@ public class DepenseService {
         this.projets = projets;
     }
 
+    public List<DepenseDto> lister() {
+        return jdbc.query("""
+                SELECT id, projet_id, libelle, montant, depensee_le FROM depense
+                WHERE organisation_id = ? ORDER BY depensee_le DESC, id DESC
+                """, this::versDto, organisation.id());
+    }
+
     public DepenseDto trouver(long id) {
         var resultats = jdbc.query("""
                 SELECT id, projet_id, libelle, montant, depensee_le FROM depense

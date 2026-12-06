@@ -11,7 +11,7 @@
     </parent>
     <groupId>fr.univparisnanterre.ongerp</groupId>
     <artifactId>ong-erp-backend</artifactId>
-    <version>0.2.0</version>
+    <version>1.0.0</version>
     <name>ONG-ERP backend</name>
     <description>API du projet universitaire ONG-ERP</description>
     <properties>

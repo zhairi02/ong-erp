@@ -42,6 +42,9 @@ public class ProjetsController {
         return ResponseEntity.status(201).body(missions.ajouter(id, form));
     }
 
+    @GetMapping("/missions")
+    public List<MissionDto> toutesMissions() { return missions.listerToutes(); }
+
     @GetMapping("/missions/{id}")
     public MissionDto mission(@PathVariable long id) { return missions.trouver(id); }
 

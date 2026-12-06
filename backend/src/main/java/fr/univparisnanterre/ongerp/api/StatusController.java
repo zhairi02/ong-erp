@@ -10,7 +10,7 @@ public class StatusController {
 
     @GetMapping
     public StatusResponse status() {
-        return new StatusResponse("ONG-ERP", "UP", "0.2.0");
+        return new StatusResponse("ONG-ERP", "UP", "1.0.0");
     }
 
     public record StatusResponse(String application, String status, String version) {}

@@ -1,4 +1,6 @@
-# Module finances - rendu 2
+# Module finances
+
+> Version finale : utiliser le profil `local` et la session décrite dans [auth.md](auth.md). Les exemples HTTP Basic ci-dessous sont historiques et nécessitent le profil `demo` et ses variables propres. L’interface web est disponible pour les opérations de ce module.
 
 Le module est développé côté backend. Il permet d'enregistrer les donateurs, les dons et les
 dépenses d'un projet, puis de consulter son bilan financier.
@@ -13,7 +15,7 @@ cp .env.example .env
 docker compose up --build -d db backend
 ```
 
-Le module projets n'est pas encore disponible. Pour créer un projet fictif avec un budget
+Pour les anciens essais isolés en profil `demo`, créer si nécessaire un projet fictif avec un budget
 prévisionnel de 20 000 € :
 
 ```bash

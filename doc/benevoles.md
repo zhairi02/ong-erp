@@ -1,4 +1,6 @@
-# Module bénévoles - rendu 2
+# Module bénévoles
+
+> Version finale : utiliser le profil `local` et la session décrite dans [auth.md](auth.md). Les exemples HTTP Basic ci-dessous sont historiques et nécessitent le profil `demo` et ses variables propres. L’interface web est disponible pour les opérations de ce module.
 
 Le module est développé côté backend. Il permet de gérer les fiches bénévoles, leurs compétences,
 leurs créneaux de disponibilité et les affectations aux missions.
@@ -15,7 +17,7 @@ docker compose up --build -d db backend
 
 Le profil `demo` crée automatiquement une organisation `ong-demo` au premier lancement.
 Il utilise un compte local défini dans `.env`. Il n'est pas destiné à être déployé en ligne.
-Sans ce profil, les routes métier restent bloquées en attendant l'authentification commune.
+Le profil `local` permet désormais l’accès par compte et session.
 
 Pour ajouter un projet et une mission d'exemple :
 

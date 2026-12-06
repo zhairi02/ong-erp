@@ -73,7 +73,17 @@ jobs:
       - name: Vérifier les API via Nginx
         run: |
           curl --fail --silent --show-error http://localhost:5173/api/v1/status
-          curl --fail --silent --show-error -u coordinateur:changer-ce-mot-de-passe-local http://localhost:5173/api/v1/dashboard
+          base=http://localhost:5173/api/v1
+          cookies=$(mktemp)
+          trap 'rm -f "$cookies"' EXIT
+          csrf=$(curl -fsS -c "$cookies" "$base/auth/csrf" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
+          curl -fsS -b "$cookies" -c "$cookies" -H "X-CSRF-TOKEN: $csrf" \
+            --data-urlencode 'username=ong-demo:admin@ong.test' \
+            --data-urlencode 'password=changer-ce-mot-de-passe-local' "$base/auth/login"
+          curl -fsS -b "$cookies" "$base/auth/me"
+          curl -fsS -b "$cookies" "$base/dashboard"
+          curl -fsS -b "$cookies" "$base/projets" | python3 -c 'import json,sys; assert len(json.load(sys.stdin)) >= 5'
+          curl -fsS -b "$cookies" "$base/missions" | python3 -c 'import json,sys; assert len(json.load(sys.stdin)) >= 12'
       - name: Afficher les logs en cas d'échec
         if: failure()
         run: docker compose --env-file .env.example logs

@@ -36,7 +36,7 @@ public class DemoSecurityConfig {
                                 "/api/v1/projets/*/depenses", "/api/v1/projets/*/finances").authenticated()
                         .requestMatchers("/api/v1/projets", "/api/v1/projets/*",
                                 "/api/v1/projets/*/missions", "/api/v1/missions/*",
-                                "/api/v1/missions/*/besoins", "/api/v1/missions/*/besoins/*").authenticated()
+                                "/api/v1/missions", "/api/v1/missions/*/besoins", "/api/v1/missions/*/besoins/*").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/dashboard", "/api/v1/rapports/projets",
                                 "/api/v1/rapports/projets/*").authenticated()
                         .anyRequest().denyAll())

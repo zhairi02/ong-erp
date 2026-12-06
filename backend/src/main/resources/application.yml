@@ -13,7 +13,16 @@ spring:
     enabled: true
   servlet:
     multipart:
-      max-file-size: 10MB
+      max-file-size: 8MB
       max-request-size: 10MB
 server:
   port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+
+ong:
+  seed-demo: ${ONG_SEED_DEMO:false}
