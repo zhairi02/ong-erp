@@ -1,5 +1,14 @@
 # Historique des versions
 
+## [1.0.0] - Version finale
+
+- Connexion par session et comptes PostgreSQL, mots de passe BCrypt et rôles.
+- Protection CSRF et isolation des données par organisation.
+- Gestion documentaire et espace personnel des bénévoles.
+- Jeu de données fictives et comptes de démonstration.
+- Interface React reliée aux API métier, formulaires, tableaux et reporting.
+- Mise à jour des instructions de lancement et de la version applicative.
+
 ## [0.2.0] - Rendu 3
 
 - Alexis : gestion des donateurs, dons, dépenses et bilans financiers.

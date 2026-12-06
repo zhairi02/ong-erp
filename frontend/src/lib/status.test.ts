@@ -3,7 +3,7 @@ import { estStatutValide } from './status'
 
 describe('statut de l’API', () => {
   it('reconnaît une réponse de statut valide', () => {
-    expect(estStatutValide({ application: 'ONG-ERP', status: 'UP', version: '0.2.0' })).toBe(true)
+    expect(estStatutValide({ application: 'ONG-ERP', status: 'UP', version: '1.0.0' })).toBe(true)
   })
 
   it('rejette une réponse incorrecte', () => {

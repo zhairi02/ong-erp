@@ -1,5 +1,7 @@
 # Tableau de bord et reporting
 
+> Version finale : utiliser le profil `local` et la session décrite dans [auth.md](auth.md). Les exemples HTTP Basic ci-dessous sont historiques et nécessitent le profil `demo` et ses variables propres. L’interface web est disponible pour les opérations de ce module.
+
 ## Routes (profil demo, authentification HTTP Basic)
 
 | GET | Résultat |

@@ -1,8 +1,9 @@
 # Module projets et missions
 
+> Version finale : utiliser le profil `local` et la session décrite dans [auth.md](auth.md). Les exemples HTTP Basic ci-dessous sont historiques et nécessitent le profil `demo` et ses variables propres. L’interface web est disponible pour les opérations de ce module.
+
 API REST sous `/api/v1`, authentification HTTP Basic avec le profil `demo`.
-L'organisation est déterminée par `OrganisationCourante` (ONG de démonstration),
-jamais par une valeur envoyée par le client. Le mode multi-utilisateurs réel reste à développer.
+L'organisation est déterminée par `OrganisationCourante` (compte connecté en profil `local`, ONG de démonstration en profil `demo`), jamais par une valeur envoyée par le client.
 
 ## Routes
 

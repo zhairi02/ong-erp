@@ -2,7 +2,7 @@
 
 **ERP web spécialisé pour les petites et moyennes ONG** — projet universitaire M1 MIAGE, Université Paris Nanterre.
 
-> **Rendu 3 — version 0.2.0.** Les API des bénévoles, des finances, des projets et du reporting sont implémentées. L’interface reste une maquette ; la connexion définitive et les documents ne sont pas encore développés. Voir le [dossier actualisé](doc/dossier-rendu3.pdf).
+> **Version 1.0.0 — preuve de concept.** Interface React reliée aux API, comptes et rôles, projets et missions, finances, bénévoles, reporting et documents. Le [dossier du rendu précédent](doc/dossier-rendu3.pdf) est conservé pour l’historique.
 
 ## Équipe et répartition
 
@@ -14,23 +14,25 @@
 
 **Rendu 3** : Alexis (finances), Fatoumata (projets et missions), Mohammed (tableau de bord, rapports et export CSV). Le module bénévoles a été intégré depuis le travail du rendu précédent.
 
+**Finalisation** : authentification par session, gestion des comptes, espace bénévole, documents, peuplement de démonstration et interface web intégrés par Mohammed.
+
 ## Stack
 
 - **Frontend** : React 19, TypeScript, Vite, Vitest, ESLint.
-- **Backend** : Java 21, Spring Boot 3, Maven, Spring Security, Spring Data JPA, JUnit.
+- **Backend** : Java 21, Spring Boot 3, Maven, Spring Security, JdbcTemplate, JUnit.
 - **Données** : PostgreSQL 17, migrations Flyway.
 - **Développement** : Docker Compose, GitHub Actions.
 - **Contrat HTTP** : API JSON sous `/api/v1/`.
 
 ## Lancement rapide (Docker — recommandé)
 
-Le profil `local` utilise les comptes PostgreSQL. Voir [doc/auth.md](doc/auth.md) pour les commandes de connexion et les permissions. Les exemples historiques de [doc/api.md](doc/api.md) utilisent le profil `demo`, conservé pour les anciens tests.
+Le profil `local` utilise les comptes PostgreSQL. Voir [doc/auth.md](doc/auth.md) pour les commandes de connexion et les permissions. Le profil `demo` (HTTP Basic) est conservé pour les anciens tests ; la version finale utilise `local`. Voir [doc/api.md](doc/api.md).
 
 Prérequis : Docker + plugin Docker Compose, Git.
 
 ```bash
 cp .env.example .env
-# Modifier POSTGRES_PASSWORD et ADMIN_PASSWORD avant le premier lancement.
+# Modifier POSTGRES_PASSWORD, ADMIN_PASSWORD et SEED_USER_PASSWORD avant le premier lancement.
 docker compose up --build -d --wait --wait-timeout 180
 ```
 
@@ -45,11 +47,17 @@ docker compose ps
 docker compose logs -f
 # Arrêter sans effacer les données
 docker compose down
-# ⚠ Supprimer aussi les données locales
-docker compose down -v
 ```
 
 **Important :** cette configuration Docker est pensée pour le développement local, **pas pour une mise en production**. Les ports sont exposés uniquement sur `127.0.0.1`, et le mot de passe d'exemple doit être changé.
+
+## Connexion et démonstration
+
+Ouvrir l’interface et saisir l’organisation `ong-demo`, l’adresse `ADMIN_EMAIL` et le mot de passe `ADMIN_PASSWORD` configurés au premier démarrage. Les mots de passe doivent contenir au moins 12 caractères. Un changement de variable ne réinitialise pas un compte existant.
+
+Avec `ONG_SEED_DEMO=true`, la base contient un jeu fictif cohérent (projets, missions, bénévoles, dons, dépenses, affectations et documents). Les comptes supplémentaires utilisent `SEED_USER_PASSWORD` lors de leur création. Voir [doc/backend-final.md](doc/backend-final.md) pour les identifiants par rôle et [doc/frontend.md](doc/frontend.md) pour les écrans.
+
+Parcours de démonstration : ouvrir un projet, enregistrer un don ou une dépense, consulter une mission et ses besoins, affecter un bénévole disponible, puis consulter le bilan et exporter les rapports CSV. Les montants sont des opérations enregistrées, pas des paiements bancaires réels.
 
 ## Développement sans Docker
 
@@ -67,7 +75,7 @@ Terminal frontend :
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -107,7 +115,11 @@ ong-erp/
 | `/api/v1/projets/{id}/missions`, `/api/v1/missions/{id}/besoins` | GET / POST | Disponible selon le rôle (Fatoumata) |
 | `/api/v1/dashboard`, `/api/v1/rapports/projets` | GET | Disponible selon le rôle (Mohammed) |
 | `/api/v1/rapports/projets/{id}`, `/api/v1/rapports/projets/export` | GET | Disponible selon le rôle (Mohammed) |
-| `/api/v1/projets/{id}/documents` | POST | À développer (commun) |
+| `/api/v1/projets/{id}/documents` | GET / POST | Documents du projet |
+| `/api/v1/documents/{id}/telecharger` | GET | Télécharger un document |
+| `/api/v1/documents/{id}` | DELETE | Supprimer un document |
+| `/api/v1/espace-benevole/profil`, `/missions`, `/disponibilites` (sous espace-benevole) | GET | Espace personnel |
+| `/api/v1/utilisateurs/{id}/benevole` | GET / PUT | Liaison compte et profil bénévole |
 
 Les routes métier demandent une session et un rôle autorisé. Les utilisateurs sont rattachés à une organisation. Le profil `local` crée le premier compte admin au démarrage ; voir [doc/auth.md](doc/auth.md). L'ancien profil `demo` reste réservé aux essais HTTP Basic. Ne pas utiliser de données personnelles réelles.
 
@@ -117,7 +129,7 @@ Depuis la racine du dépôt :
 
 ```bash
 (cd backend && mvn -B clean verify)
-(cd frontend && npm install && npm run lint && npm run test && npm run build)
+(cd frontend && npm ci && npm run lint && npm run test && npm run build)
 ```
 
 Les tests d'intégration PostgreSQL sont ignorés sans `ONG_TEST_DB_URL`. Pour les exécuter sur une base neuve indépendante des données locales :
@@ -134,4 +146,8 @@ docker rm -f ong-erp-test-db
 
 Le nom de conteneur et le port doivent être libres. Ne jamais utiliser une base de production pour ces tests. Flyway initialise les tables et les tests transactionnels annulent leurs données de test.
 
-GitHub Actions lance les tests Java avec PostgreSQL, le lint/tests/build du frontend et une vérification du démarrage Docker Compose. Les résultats se consultent dans l'onglet Actions. Le dossier [doc/reporting.md](doc/reporting.md) contient les commandes de démonstration des nouvelles routes.
+GitHub Actions lance les tests Java avec PostgreSQL, le lint/tests/build du frontend et une vérification du démarrage Docker Compose. Les résultats se consultent dans l'onglet Actions. Le fichier [doc/reporting.md](doc/reporting.md) décrit les indicateurs. Les résultats d’exécution doivent être vérifiés avant publication de la release.
+
+## Limites de la preuve de concept
+
+Pas de connexion bancaire, de paiement réel, de comptabilité réglementaire, de gestion des stocks ou des bénéficiaires, ni d’intégration WordCraft, GridCraft ou DeckCraft. Le stockage documentaire est limité à 8 Mio par fichier et ne comporte pas d’analyse antivirus. Le déploiement local ne constitue pas un environnement de production.
